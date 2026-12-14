@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Rutuja Belhekar - DevOps Engineer portfolio">
+  <title>Rutuja Belhekar | DevOps Engineer</title>
+  <style>
+    :root {
+      --bg: #0b1020;
+      --surface: #121a2e;
+      --surface2: #18233b;
+      --text: #eef3ff;
+      --muted: #a8b4cc;
+      --accent: #7c9cff;
+      --accent2: #61dfc2;
+      --line: rgba(255,255,255,.10);
+      --shadow: 0 18px 55px rgba(0,0,0,.24);
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0; font-family: Inter, ui-sans-serif, system-ui, -apple-system, Segoe UI, sans-serif;
+      background: radial-gradient(circle at 80% 0%, #1c2b50 0, transparent 35%), var(--bg);
+      color: var(--text); line-height: 1.65;
+    }
+    a { color: inherit; text-decoration: none; }
+    .container { width: min(1100px, 90%); margin: auto; }
+    header {
+      position: sticky; top: 0; z-index: 10; backdrop-filter: blur(16px);
+      background: rgba(11,16,32,.82); border-bottom: 1px solid var(--line);
+    }
+    nav { min-height: 70px; display: flex; align-items: center; justify-content: space-between; gap: 20px; }
+    .logo { font-weight: 800; letter-spacing: .3px; }
+    .logo span { color: var(--accent2); }
+    .nav-links { display: flex; gap: 24px; color: var(--muted); font-size: .93rem; }
+    .nav-links a:hover { color: var(--text); }
+    .menu-btn { display: none; background: none; border: 1px solid var(--line); color: var(--text); padding: 8px 12px; border-radius: 9px; }
+    .hero { padding: 105px 0 85px; display: grid; grid-template-columns: 1.35fr .65fr; gap: 55px; align-items: center; }
+    .eyebrow { color: var(--accent2); font-weight: 700; letter-spacing: 2px; text-transform: uppercase; font-size: .78rem; }
+    h1 { font-size: clamp(2.7rem, 6vw, 4.7rem); line-height: 1.08; margin: 14px 0 18px; letter-spacing: -2px; }
+    h1 span { color: var(--accent); }
+    .hero p { color: var(--muted); max-width: 650px; font-size: 1.08rem; }
+    .actions { display: flex; flex-wrap: wrap; gap: 13px; margin-top: 30px; }
+    .btn { display: inline-flex; align-items: center; justify-content: center; padding: 12px 19px; border-radius: 11px; font-weight: 700; border: 1px solid var(--line); }
+    .btn.primary { color: #08101e; background: linear-gradient(135deg, var(--accent), var(--accent2)); border: 0; }
+    .btn:hover { transform: translateY(-2px); transition: .2s; }
+    .hero-card { background: linear-gradient(145deg, rgba(124,156,255,.18), rgba(97,223,194,.08)); border: 1px solid var(--line); border-radius: 24px; padding: 28px; box-shadow: var(--shadow); }
+    .hero-card .monogram { width: 82px; height: 82px; border-radius: 22px; display: grid; place-items: center; font-size: 2rem; font-weight: 900; color: #0b1020; background: linear-gradient(135deg, var(--accent), var(--accent2)); margin-bottom: 22px; }
+    .hero-card h3 { margin: 0 0 5px; font-size: 1.25rem; }
+    .hero-card p { margin: 0; font-size: .95rem; }
+    .quick-facts { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 22px; }
+    .fact { background: rgba(0,0,0,.18); border: 1px solid var(--line); padding: 12px; border-radius: 12px; }
+    .fact strong { display: block; font-size: 1.1rem; }
+    .fact small { color: var(--muted); }
+    section { padding: 72px 0; }
+    .section-head { margin-bottom: 30px; }
+    .section-head h2 { margin: 6px 0; font-size: clamp(1.8rem, 4vw, 2.5rem); letter-spacing: -.8px; }
+    .section-head p { color: var(--muted); margin: 0; }
+    .about-box, .card { background: rgba(18,26,46,.86); border: 1px solid var(--line); border-radius: 18px; padding: 25px; }
+    .about-box p { color: var(--muted); margin: 0; }
+    .grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; }
+    .card h3 { margin: 0 0 8px; }
+    .card p, .card li { color: var(--muted); }
+    .card ul { padding-left: 19px; margin-bottom: 0; }
+    .tag-list { display: flex; flex-wrap: wrap; gap: 10px; }
+    .tag { background: var(--surface2); border: 1px solid var(--line); padding: 8px 13px; border-radius: 999px; color: #dce6ff; font-size: .9rem; }
+    .timeline { border-left: 2px solid rgba(124,156,255,.55); margin-left: 8px; padding-left: 25px; display: grid; gap: 22px; }
+    .timeline-item { position: relative; }
+    .timeline-item::before { content: ""; position: absolute; left: -33px; top: 8px; width: 13px; height: 13px; border-radius: 50%; background: var(--accent2); box-shadow: 0 0 0 5px rgba(97,223,194,.12); }
+    .meta { color: var(--accent2); font-size: .88rem; font-weight: 700; }
+    .timeline-item h3 { margin: 3px 0; }
+    .timeline-item p { color: var(--muted); margin: 7px 0 0; }
+    .contact-card { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 20px; align-items: center; background: linear-gradient(135deg, rgba(124,156,255,.17), rgba(97,223,194,.10)); border: 1px solid var(--line); padding: 30px; border-radius: 20px; }
+    .contact-card p { color: var(--muted); margin: 5px 0 0; }
+    footer { padding: 28px 0; border-top: 1px solid var(--line); color: var(--muted); font-size: .9rem; text-align: center; }
+    @media (max-width: 760px) {
+      .hero { grid-template-columns: 1fr; padding-top: 70px; gap: 30px; }
+      .grid { grid-template-columns: 1fr; }
+      .nav-links { display: none; position: absolute; top: 70px; left: 0; right: 0; padding: 20px 5%; background: #10182b; border-bottom: 1px solid var(--line); flex-direction: column; }
+      .nav-links.open { display: flex; }
+      .menu-btn { display: block; }
+      section { padding: 55px 0; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <nav class="container">
+      <a class="logo" href="#home">Rutuja<span>.</span></a>
+      <button class="menu-btn" id="menuBtn" aria-label="Toggle navigation">Menu</button>
+      <div class="nav-links" id="navLinks">
+        <a href="#about">About</a><a href="#skills">Skills</a><a href="#experience">Experience</a>
+        <a href="#projects">Projects</a><a href="#education">Education</a><a href="#contact">Contact</a>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <div class="container hero" id="home">
+      <div>
+        <div class="eyebrow">DevOps Engineer · Pune, India</div>
+        <h1>Hi, I'm <span>Rutuja Belhekar</span></h1>
+        <p>DevOps Engineer with experience in Linux administration, AWS Cloud, Docker, Kubernetes, Jenkins, Git, Terraform, and CI/CD pipelines. Interested in deployment automation, cloud infrastructure, monitoring, and troubleshooting.</p>
+        <div class="actions">
+          <a class="btn primary" href="#projects">Explore Projects</a>
+          <a class="btn" href="mailto:rutujabelhekar@outlook.com">Contact Me</a>
+        </div>
+      </div>
+      <aside class="hero-card">
+        <div class="monogram">RB</div>
+        <h3>Rutuja Belhekar</h3>
+        <p>DevOps Engineer</p>
+        <div class="quick-facts">
+          <div class="fact"><strong>1.5 years</strong><small>Experience stated in resume</small></div>
+          <div class="fact"><strong>AWS</strong><small>Cloud platform</small></div>
+          <div class="fact"><strong>Linux</strong><small>Ubuntu administration</small></div>
+          <div class="fact"><strong>CI/CD</strong><small>Build & deployment</small></div>
+        </div>
+      </aside>
+    </div>
+
+    <section id="about">
+      <div class="container">
+        <div class="section-head"><div class="eyebrow">Introduction</div><h2>About Me</h2></div>
+        <div class="about-box">
+          <p>I'm a DevOps Engineer focused on cloud infrastructure and automation. My experience includes working with AWS services, managing Docker containers, deploying applications with Kubernetes, maintaining Git repositories, and supporting CI/CD workflows. I enjoy learning practical tools and building reliable deployment environments.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="skills">
+      <div class="container">
+        <div class="section-head"><div class="eyebrow">Technical toolkit</div><h2>Skills</h2><p>Tools and technologies listed in my resume.</p></div>
+        <div class="tag-list">
+          <span class="tag">Linux (Ubuntu)</span><span class="tag">AWS EC2</span><span class="tag">AWS S3</span>
+          <span class="tag">IAM</span><span class="tag">VPC</span><span class="tag">RDS</span><span class="tag">Lambda</span>
+          <span class="tag">CloudFront</span><span class="tag">Load Balancing</span><span class="tag">CloudWatch</span>
+          <span class="tag">Jenkins</span><span class="tag">Docker</span><span class="tag">Kubernetes</span>
+          <span class="tag">Terraform (Basics)</span><span class="tag">Git</span><span class="tag">Shell Scripting</span>
+          <span class="tag">Python</span><span class="tag">Prometheus (Basics)</span><span class="tag">TCP/IP</span>
+          <span class="tag">DNS</span><span class="tag">HTTP/HTTPS</span><span class="tag">Firewalls</span>
+        </div>
+      </div>
+    </section>
+
+    <section id="experience">
+      <div class="container">
+        <div class="section-head"><div class="eyebrow">Career journey</div><h2>Work Experience</h2></div>
+        <div class="timeline">
+          <div class="timeline-item">
+            <div class="meta">Apr 2024 – Present</div>
+            <h3>Associate · Tech Mahindra</h3>
+            <p>Debugged and fixed DevOps pipeline issues; worked with AWS services including EC2, S3, VPC, RDS, and IAM; supported application deployment using Docker and Kubernetes; created deployment scripts and CI/CD flows.</p>
+          </div>
+          <div class="timeline-item">
+            <div class="meta">Sep 2024 – Feb 2025</div>
+            <h3>DevOps Engineer Intern · Hisan Labs Pvt. Ltd.</h3>
+            <p>Helped automate software build and deployment tasks, managed cloud servers and Docker containers, and maintained Git repositories for the DevOps environment.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="projects">
+      <div class="container">
+        <div class="section-head"><div class="eyebrow">Hands-on work</div><h2>Projects</h2><p>Selected projects from my resume.</p></div>
+        <div class="grid">
+          <article class="card">
+            <div class="meta">Docker · Kubernetes</div>
+            <h3>Mario Game Deployment with Kubernetes</h3>
+            <p>Containerized and deployed a Mario game application using Kubernetes.</p>
+            <ul>
+              <li>Built Docker images and deployed using Kubernetes.</li>
+              <li>Configured Pods, Deployments, and Services.</li>
+              <li>Configured multiple replicas for scalability and availability.</li>
+              <li>Managed application resources using declarative YAML files.</li>
+            </ul>
+          </article>
+          <article class="card">
+            <div class="meta">AWS · Three-Tier Architecture</div>
+            <h3>Three-Tier Architecture on AWS</h3>
+            <p>Implemented web, application, and database layers using AWS infrastructure.</p>
+            <ul>
+              <li>Configured EC2, RDS, ALB, VPC, subnets, and IAM roles.</li>
+              <li>Configured secure application-tier communication with RDS in a private subnet.</li>
+              <li>Applied security controls using security groups and IAM roles.</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="education">
+      <div class="container">
+        <div class="section-head"><div class="eyebrow">Academic background</div><h2>Education</h2></div>
+        <div class="card">
+          <div class="meta">2024</div>
+          <h3>B.E. in Information Technology</h3>
+          <p>Pune University</p>
+          <p>Relevant coursework: Cloud, Operating System, Human-Computer Interaction.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact">
+      <div class="container">
+        <div class="section-head"><div class="eyebrow">Let's connect</div><h2>Contact</h2></div>
+        <div class="contact-card">
+          <div><h3>Have an opportunity or a project in mind?</h3><p>Feel free to reach out.</p></div>
+          <div class="actions">
+            <a class="btn primary" href="mailto:rutujabelhekar@outlook.com">Email Me</a>
+            <a class="btn" href="tel:+919021551489">Call Me</a>
+          </div>
+        </div>
+        <p style="color:var(--muted);margin-top:18px">Pune, India · +91 9021551489 · rutujabelhekar@outlook.com</p>
+      </div>
+    </section>
+  </main>
+
+  <footer><div class="container">© <span id="year"></span> Rutuja Belhekar · DevOps Engineer Portfolio</div></footer>
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+    const menuBtn = document.getElementById('menuBtn');
+    const navLinks = document.getElementById('navLinks');
+    menuBtn.addEventListener('click', () => navLinks.classList.toggle('open'));
+    navLinks.querySelectorAll('a').forEach(link => link.addEventListener('click', () => navLinks.classList.remove('open')));
+  </script>
+</body>
+</html>
