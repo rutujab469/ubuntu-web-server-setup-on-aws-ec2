@@ -166,7 +166,7 @@ If the website is not accessible, check:
 - Implement monitoring using AWS CloudWatch.
 
 ## Author
-**Your Name**
+Rutuja
 
-GitHub: [Your GitHub Profile](https://github.com/)
+
 
