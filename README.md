@@ -1,7 +1,4 @@
 # ubuntu-web-server-setup-on-aws-ec2
-
-# Ubuntu Web Server Setup on AWS EC2
-
 ## Project Overview
 This project demonstrates how to deploy a web server on an AWS EC2 instance using Ubuntu Linux and Nginx. It covers AWS networking configuration, including VPC, public subnet, Internet Gateway, route tables, and Security Groups.
 
